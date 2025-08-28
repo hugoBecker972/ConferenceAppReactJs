@@ -1,0 +1,1 @@
+export { ConferenceGrid } from './ConferenceGrid';

@@ -1,0 +1,93 @@
+.card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.card--clickable {
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  width: 100%;
+}
+
+.card--hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--clickable:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Padding variants */
+.card--padding-sm {
+  padding: var(--spacing-sm);
+}
+
+.card--padding-md {
+  padding: var(--spacing-md);
+}
+
+.card--padding-lg {
+  padding: var(--spacing-lg);
+}
+
+/* Shadow variants */
+.card--shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.card--shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.card--shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Sous-composants */
+.card__header {
+  margin-bottom: var(--spacing-md);
+}
+
+.card__header:last-child {
+  margin-bottom: 0;
+}
+
+.card__body {
+  flex: 1;
+}
+
+.card__body + .card__footer {
+  margin-top: var(--spacing-md);
+}
+
+.card__footer {
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Modification du padding quand on utilise les sous-composants */
+.card--padding-sm .card__header,
+.card--padding-sm .card__body,
+.card--padding-sm .card__footer {
+  padding: 0;
+}
+
+.card--padding-md .card__header,
+.card--padding-md .card__body,
+.card--padding-md .card__footer {
+  padding: 0;
+}
+
+.card--padding-lg .card__header,
+.card--padding-lg .card__body,
+.card--padding-lg .card__footer {
+  padding: 0;
+}

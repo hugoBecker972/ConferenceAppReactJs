@@ -1,0 +1,71 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.loading--overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+}
+
+.loading__spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading__spinner-circle {
+  border: 2px solid var(--border-color);
+  border-top: 2px solid var(--primary-color);
+  border-radius: 50%;
+  animation: loading-spin 1s linear infinite;
+}
+
+.loading--sm .loading__spinner-circle {
+  width: 20px;
+  height: 20px;
+}
+
+.loading--md .loading__spinner-circle {
+  width: 32px;
+  height: 32px;
+}
+
+.loading--lg .loading__spinner-circle {
+  width: 48px;
+  height: 48px;
+  border-width: 3px;
+}
+
+.loading__text {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.loading--sm .loading__text {
+  font-size: var(--font-size-xs);
+}
+
+.loading--lg .loading__text {
+  font-size: var(--font-size-base);
+}
+
+@keyframes loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

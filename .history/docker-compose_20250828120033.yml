@@ -1,0 +1,34 @@
+services:
+  web:
+    image: eltwingo/mns:latest
+    working_dir: /app
+    pull_policy: always
+    ports:
+      - "4555:80"
+    environment:
+      - MONGODB_URI=mongodb://admin:pass@db:27017/conference_db?authSource=admin
+      - NODE_ENV=production
+    depends_on:
+      - db
+  db:
+    image: mongo
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+  mongo-express:
+    image: mongo-express
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=db
+      - ME_CONFIG_MONGODB_PORT=27017
+      - ME_CONFIG_MONGODB_ENABLE_ADMIN=true
+      - ME_CONFIG_MONGODB_AUTH_DATABASE=admin
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=pass
+    depends_on:
+      - db
+    ports:
+      - "9555:8081"
+
+volumes:
+  mongo-data:
